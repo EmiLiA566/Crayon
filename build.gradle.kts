@@ -5,6 +5,12 @@ plugins {
 }
 allprojects {
     repositories {
+        maven {
+            url = uri("https://jitpack.io")
+            content {
+                includeGroup("com.github.arkon.FlexibleAdapter")
+            }
+        }
         google()
         mavenCentral()
         maven { setUrl("https://jitpack.io") }
