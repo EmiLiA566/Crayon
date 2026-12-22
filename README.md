@@ -1,10 +1,10 @@
 | Download | Contribute | Support Server |
 |-------|----------|---------|
-| [![release](https://img.shields.io/github/release/jays2kings/tachiyomi.svg?maxAge=3600&label=download)](https://github.com/jays2kings/tachiyomiJ2K/releases) | [![Translation status](https://hosted.weblate.org/widgets/tachiyomi/-/tachiyomi-j2k/svg-badge.svg)](https://hosted.weblate.org/engage/tachiyomi/?utm_source=widget) | [![Discord](https://img.shields.io/discord/349436576037732353.svg?label=discord&labelColor=7289da&color=2c2f33&style=flat)](https://discord.gg/mihon) |
+| [![release](https://img.shields.io/github/release/EmiLiA566/Crayon.svg?maxAge=3600&label=download)](https://github.com/EmiLiA566/Crayon/releases) | [![Translation status](https://hosted.weblate.org/widgets/tachiyomi/-/tachiyomi-j2k/svg-badge.svg)](https://hosted.weblate.org/engage/tachiyomi/?utm_source=widget) | [![Discord](https://img.shields.io/discord/349436576037732353.svg?label=discord&labelColor=7289da&color=2c2f33&style=flat)](https://discord.gg/mihon) |
 
 
-# ![app icon](./.github/readme-images/app-icon.png)TachiyomiJ2K
-TachiyomiJ2K is a free and open source manga reader for Android 6.0 and above. Based on the original Tachiyomi, now continued as [Mihon](https://mihon.app)
+# ![app icon](./.github/readme-images/app-icon.png)Crayon
+Crayon is a free and open source manga reader for Android 6.0 and above. Based on the original Tachiyomi, now continued as [Mihon](https://mihon.app).
 
 ![screenshots of app](./.github/readme-images/screens.gif)
 
@@ -14,11 +14,12 @@ Features of Tachiyomi include:
 * Online reading from a variety of sources
 * Local reading of downloaded content
 * A configurable reader with multiple viewers, reading directions and other settings.
-* [MyAnimeList](https://myanimelist.net/), [AniList](https://anilist.co/), [Kitsu](https://kitsu.io/explore/anime), [Shikimori](https://shikimori.one), and [Manga Updates](https://www.mangaupdates.com/) support
+* [MyAnimeList](https://myanimelist.net/), [AniList](https://anilist.co/), [Kitsu](https://kitsu.io/explore/anime), [Shikimori](https://shikimori.one), [Manga Updates](https://www.mangaupdates.com/), and [MangaBaka](https://mangabaka.org/) tracking
 * Categories to organize your library
 * Automatic light and dark themes
 * Schedule updating your library for new chapters
 * Create backups locally to read offline or to your desired cloud service 
+* Manually sync an encrypted library/settings backup through a Crayon account
 
 Plus some new features in this fork such as:
 * New Manga details screens, themed by their manga covers
@@ -39,6 +40,12 @@ Plus some new features in this fork such as:
 * View all chapters right in the reader
 * A lot more Material Design You additions
 * Android 12 features such as automatic extension and app updates
+
+## Crayon Cloud setup
+
+Cloud sync uses Firebase Authentication (email/password) and Firebase Storage. Enable the Email/Password sign-in provider and Cloud Storage in the Firebase console, then deploy the rules in [`storage.rules`](./storage.rules). The standard Android build uses the Firebase app configuration in `app/src/standard/google-services.json`.
+
+Cloud backups are encrypted on-device with a password you choose before upload. Crayon does not save this password; use the same password to restore on any device. Losing it makes the cloud backup unrecoverable. Downloads and extension APKs are not included.
 
 ## Issues, Feature Requests and Contributing
 

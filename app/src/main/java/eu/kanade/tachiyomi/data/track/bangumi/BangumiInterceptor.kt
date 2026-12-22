@@ -37,8 +37,8 @@ class BangumiInterceptor(
                 .newBuilder()
                 .header(
                     "User-Agent",
-                    "Tachiyomi J2K/${BuildConfig.VERSION_NAME} (${BuildConfig.APPLICATION_ID}) " +
-                        "(Android) (https://github.com/Jays2Kings/tachiyomiJ2K)",
+                    "Crayon/${BuildConfig.VERSION_NAME} (${BuildConfig.APPLICATION_ID}) " +
+                        "(Android) (https://github.com/EmiLiA566/Crayon)",
                 ).header("Authorization", "Bearer ${currAuth.access_token}")
                 .build()
 

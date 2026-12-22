@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">TachiyomiJ2K</string>
-    <string name="app_short_name" translatable="false">TachiJ2K</string>
+    <string name="app_name" translatable="false">Crayon</string>
+    <string name="app_short_name" translatable="false">Crayon</string>
 
     <string name="all_files_permission_required">File permissions required</string>
-    <string name="external_storage_permission_notice">TachiyomiJ2K requires access to all files in Android 11 to download chapters, create automatic backups, and read local series. \n\nOn the next screen, enable \"Allow access to manage all files.\"</string>
-    <string name="external_storage_download_notice">TachiyomiJ2K requires access to all files to download chapters. Tap here, then enable \"Allow access to manage all files.\"</string>
+    <string name="external_storage_permission_notice">Crayon requires access to all files in Android 11 to download chapters, create automatic backups, and read local series. \n\nOn the next screen, enable \"Allow access to manage all files.\"</string>
+    <string name="external_storage_download_notice">Crayon requires access to all files to download chapters. Tap here, then enable \"Allow access to manage all files.\"</string>
 
     <!--Models-->
 
@@ -43,6 +43,31 @@
     <string name="unlock">Unlock</string>
     <string name="lock_with_biometrics">Require unlock</string>
     <string name="lock_when_idle">Lock when idle</string>
+    <string name="cloud_sync">Cloud sync</string>
+    <string name="cloud_sync_privacy_notice">Crayon uploads an encrypted backup of your library and settings. The encryption password is never saved; use the same password when restoring. Downloads and extension APKs are not included.</string>
+    <string name="cloud_sync_firebase_not_configured">Cloud sync is unavailable in this build because Firebase is not configured.</string>
+    <string name="cloud_sync_signed_in_as">Signed in as</string>
+    <string name="cloud_sync_create_account">Create Crayon account</string>
+    <string name="cloud_sync_sign_in">Sign in</string>
+    <string name="cloud_sync_sign_out">Sign out</string>
+    <string name="cloud_sync_upload">Upload encrypted backup</string>
+    <string name="cloud_sync_restore">Restore encrypted backup</string>
+    <string name="cloud_sync_restore_warning">Restore imports the backed-up library and settings into this device. Existing manga entries and preferences may be updated.</string>
+    <string name="cloud_sync_email">Email</string>
+    <string name="cloud_sync_password">Password</string>
+    <string name="cloud_sync_confirm_password">Confirm encryption password</string>
+    <string name="cloud_sync_encryption_password">Encryption password</string>
+    <string name="cloud_sync_password_mismatch">The encryption passwords do not match.</string>
+    <string name="cloud_sync_password_required">Enter an encryption password.</string>
+    <string name="cloud_sync_password_min_length">Use at least 10 characters for the encryption password.</string>
+    <string name="cloud_sync_uploading">Creating and uploading encrypted backup…</string>
+    <string name="cloud_sync_downloading">Downloading encrypted backup…</string>
+    <string name="cloud_sync_upload_complete">Encrypted backup uploaded.</string>
+    <string name="cloud_sync_restore_started">Backup downloaded. Restore is starting.</string>
+    <string name="cloud_sync_sign_in_complete">Signed in to Crayon.</string>
+    <string name="cloud_sync_account_created">Crayon account created.</string>
+    <string name="cloud_sync_signed_out">Signed out of Crayon.</string>
+    <string name="cloud_sync_error">Cloud sync failed: %1$s</string>
 
     <!-- Chapters -->
     <string name="chapters">Chapters</string>

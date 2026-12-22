@@ -19,6 +19,9 @@ import eu.kanade.tachiyomi.util.system.localeContext
 import eu.kanade.tachiyomi.util.system.tryToSetForeground
 import eu.kanade.tachiyomi.util.system.withIOContext
 import kotlinx.coroutines.CancellationException
+import timber.log.Timber
+import java.io.File
+import java.io.IOException
 
 class BackupRestoreJob(
     val context: Context,
@@ -57,6 +60,10 @@ class BackupRestoreJob(
                     restorer.writeErrorLog()
                     notifier.showRestoreError(exception.message)
                 }
+            } finally {
+                if (inputData.getBoolean(DELETE_TEMP_BACKUP_KEY, false)) {
+                    deleteTemporaryCloudBackup(uri)
+                }
             }
         }
         return Result.success()
@@ -69,6 +76,7 @@ class BackupRestoreJob(
             context: Context,
             uri: Uri,
             flags: Int = BackupConst.RESTORE_ALL,
+            deleteTemporaryCloudBackup: Boolean = false,
         ) {
             val request =
                 OneTimeWorkRequestBuilder<BackupRestoreJob>()
@@ -77,6 +85,7 @@ class BackupRestoreJob(
                         workDataOf(
                             BackupConst.EXTRA_URI to uri.toString(),
                             BACKUP_FLAGS_KEY to flags,
+                            DELETE_TEMP_BACKUP_KEY to deleteTemporaryCloudBackup,
                         ),
                     ).setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)
                     .build()
@@ -91,6 +100,23 @@ class BackupRestoreJob(
 
         fun isRunning(context: Context) = WorkManager.getInstance(context).jobIsRunning(TAG)
     }
+
+    private fun deleteTemporaryCloudBackup(uri: Uri) {
+        if (uri.scheme != "file") return
+        val path = uri.path ?: return
+        try {
+            val file = File(path).canonicalFile
+            val cloudSyncDirectory = File(context.cacheDir, "cloud-sync").canonicalFile
+            if (file.parentFile == cloudSyncDirectory && file.name.startsWith("restore-")) {
+                if (file.exists() && !file.delete()) {
+                    Timber.w("Failed to remove temporary cloud restore backup")
+                }
+            }
+        } catch (e: IOException) {
+            Timber.w(e, "Failed to remove temporary cloud backup")
+        }
+    }
 }
 
 private const val BACKUP_FLAGS_KEY = "restore_flags" // Int
+private const val DELETE_TEMP_BACKUP_KEY = "delete_temp_backup"

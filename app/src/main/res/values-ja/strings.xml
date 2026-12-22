@@ -807,8 +807,8 @@
     <string name="by_chapter_number">章の数に基づく</string>
     <string name="by_source_order">ソースでの順位に基づく</string>
     <string name="not_bookmarked">未ブックマーク</string>
-    <string name="external_storage_download_notice">TachiyomiJ2K は章をダウンロードするためにすべてのファイルへのアクセス権限を必要とします。ここをタップして、「全ファイルの管理権を付与」を有効にしてください。</string>
-    <string name="external_storage_permission_notice">Android 11 以降では、TachiyomiJ2K が章のダウンロード、自動バックアップの作成、ローカルシリーズの閲覧を行うために、すべてのファイルへのアクセス権限を必要とします。 \n\n次の画面で「全ファイルの管理権を付与」を有効にしてください。</string>
+    <string name="external_storage_download_notice">Crayon は章をダウンロードするためにすべてのファイルへのアクセス権限を必要とします。ここをタップして、「全ファイルの管理権を付与」を有効にしてください。</string>
+    <string name="external_storage_permission_notice">Android 11 以降では、Crayon が章のダウンロード、自動バックアップの作成、ローカルシリーズの閲覧を行うために、すべてのファイルへのアクセス権限を必要とします。 \n\n次の画面で「全ファイルの管理権を付与」を有効にしてください。</string>
     <string name="all_files_permission_required">「すべてのファイルへのアクセス」権限が必要です</string>
     <string name="filter_groups">スキャンレーターグループをフィルタリング</string>
     <string name="cannot_remove_tracking_while_offline">オフライン中は %1$s からトラッカーを削除できません</string>

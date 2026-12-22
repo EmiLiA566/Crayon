@@ -81,6 +81,12 @@ class SettingsMainController :
                 onClick { navigateTo(SettingsBackupController()) }
             }
             preference {
+                iconRes = R.drawable.ic_cloud_24dp
+                iconTint = tintColor
+                titleRes = R.string.cloud_sync
+                onClick { navigateTo(SettingsCloudSyncController()) }
+            }
+            preference {
                 iconRes = R.drawable.ic_security_24dp
                 iconTint = tintColor
                 titleRes = R.string.security
