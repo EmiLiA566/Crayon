@@ -59,6 +59,7 @@
     <string name="cloud_sync_encryption_password">Encryption password</string>
     <string name="cloud_sync_password_mismatch">The encryption passwords do not match.</string>
     <string name="cloud_sync_password_required">Enter an encryption password.</string>
+    <string name="cloud_sync_account_password_min_length">Use at least 6 characters for the account password.</string>
     <string name="cloud_sync_password_min_length">Use at least 10 characters for the encryption password.</string>
     <string name="cloud_sync_uploading">Creating and uploading encrypted backup…</string>
     <string name="cloud_sync_downloading">Downloading encrypted backup…</string>
@@ -68,6 +69,20 @@
     <string name="cloud_sync_account_created">Crayon account created.</string>
     <string name="cloud_sync_signed_out">Signed out of Crayon.</string>
     <string name="cloud_sync_error">Cloud sync failed: %1$s</string>
+    <string name="cloud_sync_account">Account</string>
+    <string name="cloud_sync_backup">Encrypted backup</string>
+    <string name="cloud_sync_create_account_summary">Create a private account for cross-device sync</string>
+    <string name="cloud_sync_sign_in_summary">Sign in to access your existing cloud backup</string>
+    <string name="cloud_sync_upload_summary">Back up the library and settings to this account</string>
+    <string name="cloud_sync_restore_summary">Download and restore an encrypted cloud backup</string>
+    <string name="cloud_sync_auth_provider_disabled_title">Email sign-in is disabled</string>
+    <string name="cloud_sync_auth_provider_disabled">Firebase Authentication is rejecting this request because Email/Password sign-in is disabled. In the Firebase Console, open Authentication &gt; Sign-in method, enable Email/Password, then try again.</string>
+    <string name="cloud_sync_invalid_email">Enter a valid email address.</string>
+    <string name="cloud_sync_weak_password">Use a stronger account password.</string>
+    <string name="cloud_sync_email_in_use">That email is already registered. Use Sign in instead.</string>
+    <string name="cloud_sync_invalid_credentials">The email or password is incorrect.</string>
+    <string name="cloud_sync_user_disabled">This account has been disabled.</string>
+    <string name="cloud_sync_error_unknown">Authentication failed. Check your connection and try again.</string>
 
     <!-- Chapters -->
     <string name="chapters">Chapters</string>
