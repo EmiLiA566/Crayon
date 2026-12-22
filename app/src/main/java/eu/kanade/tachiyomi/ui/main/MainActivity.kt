@@ -517,8 +517,11 @@ open class MainActivity : BaseActivity<MainActivityBinding>() {
                 height = insets.getInsetsIgnoringVisibility(tappableElement()).bottom
             }
             binding.bottomNav?.updatePadding(
-                bottom = systemInsets.bottom,
+                bottom = 0,
             )
+            binding.bottomNav?.updateLayoutParams<ViewGroup.MarginLayoutParams> {
+                bottomMargin = systemInsets.bottom + 16.dpToPx
+            }
             binding.sideNav?.updatePadding(
                 left = 0,
                 right = 0,
