@@ -71,6 +71,7 @@ import eu.kanade.tachiyomi.util.system.spToPx
 import eu.kanade.tachiyomi.util.system.toInt
 import eu.kanade.tachiyomi.util.view.GroupedRowDivider
 import eu.kanade.tachiyomi.util.view.activityBinding
+import eu.kanade.tachiyomi.util.view.bottomNavClearance
 import eu.kanade.tachiyomi.util.view.collapse
 import eu.kanade.tachiyomi.util.view.expand
 import eu.kanade.tachiyomi.util.view.fullAppBarHeight
@@ -249,7 +250,7 @@ class RecentsController(
                     val systemInsets = it.ignoredSystemInsets
                     headerHeight = systemInsets.top + appBarHeight + 48.dpToPx
                     binding.recycler.updatePaddingRelative(
-                        bottom = activityBinding?.bottomNav?.height ?: systemInsets.bottom,
+                        bottom = activityBinding?.bottomNav?.bottomNavClearance ?: systemInsets.bottom,
                     )
                     binding.downloadBottomSheet.sheetLayout.updateLayoutParams<ViewGroup.MarginLayoutParams> {
                         height = appBarHeight + systemInsets.top
@@ -258,7 +259,7 @@ class RecentsController(
 
                     binding.recentsEmptyView.updatePadding(
                         top = bigToolbarHeight + systemInsets.top,
-                        bottom = activityBinding?.bottomNav?.height ?: systemInsets.bottom,
+                        bottom = activityBinding?.bottomNav?.bottomNavClearance ?: systemInsets.bottom,
                     )
                     binding.progress.updateLayoutParams<ViewGroup.MarginLayoutParams> {
                         topMargin = (bigToolbarHeight + systemInsets.top) / 2
@@ -288,7 +289,7 @@ class RecentsController(
         }
         viewScope.launchUI {
             val height =
-                activityBinding?.bottomNav?.height ?: view.rootWindowInsetsCompat
+                activityBinding?.bottomNav?.bottomNavClearance ?: view.rootWindowInsetsCompat
                     ?.getInsets(
                         systemBars(),
                     )?.bottom ?: 0
@@ -559,27 +560,26 @@ class RecentsController(
 
     private fun setBottomPadding() {
         val bottomBar = activityBinding?.bottomNav
-        val pad = bottomBar?.translationY?.minus(bottomBar.height) ?: 0f
         val padding =
             max(
-                (-pad).toInt(),
+                bottomBar?.bottomNavClearance ?: 0,
                 view?.rootWindowInsetsCompat?.getBottomGestureInsets() ?: 0,
             )
         binding.downloadBottomSheet.dlBottomSheet.sheetBehavior
             ?.peekHeight = 48.spToPx + padding
         binding.downloadBottomSheet.fastScroller.updateLayoutParams<ViewGroup.MarginLayoutParams> {
-            bottomMargin = -pad.toInt()
+            bottomMargin = padding
         }
         binding.downloadBottomSheet.dlRecycler.updatePaddingRelative(
             bottom =
                 max(
-                    -pad.toInt(),
+                    padding,
                     view?.rootWindowInsetsCompat?.getInsets(systemBars())?.bottom ?: 0,
                 ) + binding.downloadBottomSheet.downloadFab.height + 20.dpToPx,
         )
         binding.downloadBottomSheet.downloadFab.updateLayoutParams<ViewGroup.MarginLayoutParams> {
             bottomMargin = max(
-                -pad.toInt(),
+                padding,
                 view?.rootWindowInsetsCompat?.getInsets(systemBars())?.bottom ?: 0,
             ) + 16.dpToPx
         }
@@ -661,7 +661,7 @@ class RecentsController(
         binding.recycler.updatePaddingRelative(
             bottom =
                 if (sheetIsHidden) {
-                    activityBinding?.bottomNav?.height ?: cInsets.getInsets(systemBars()).bottom
+                    activityBinding?.bottomNav?.bottomNavClearance ?: cInsets.getInsets(systemBars()).bottom
                 } else {
                     peekHeight
                 },

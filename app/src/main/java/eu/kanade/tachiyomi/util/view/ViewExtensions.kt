@@ -99,6 +99,9 @@ import kotlin.math.roundToInt
  */
 fun View.getCoordinates() = Point((left + right) / 2, (top + bottom) / 2)
 
+val View.bottomNavClearance: Int
+    get() = (height - translationY.toInt() + marginBottom).coerceAtLeast(0)
+
 /**
  * Shows a snackbar in this view.
  *

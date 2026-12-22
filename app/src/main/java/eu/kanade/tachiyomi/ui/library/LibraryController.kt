@@ -116,6 +116,7 @@ import eu.kanade.tachiyomi.util.system.openInBrowser
 import eu.kanade.tachiyomi.util.system.rootWindowInsetsCompat
 import eu.kanade.tachiyomi.util.view.GroupedRowDivider
 import eu.kanade.tachiyomi.util.view.activityBinding
+import eu.kanade.tachiyomi.util.view.bottomNavClearance
 import eu.kanade.tachiyomi.util.view.collapse
 import eu.kanade.tachiyomi.util.view.expand
 import eu.kanade.tachiyomi.util.view.fullAppBarHeight
@@ -422,18 +423,17 @@ open class LibraryController(
         if (bottomBar != null) {
             bottomSheet.translationY =
                 if (bottomSheet.sheetBehavior.isHidden()) {
-                    bottomBar.translationY - bottomBar.height
+                    -bottomBar.bottomNavClearance.toFloat()
                 } else {
                     0f
                 }
-            val pad = bottomBar.translationY - bottomBar.height
-            val padding = max((-pad).toInt(), systemInsets?.bottom ?: 0)
+            val padding = max(bottomBar.bottomNavClearance, systemInsets?.bottom ?: 0)
             bottomSheet.updatePaddingRelative(bottom = padding)
 
             bottomSheet.sheetBehavior?.peekHeight = 60.dpToPx + padding
             updateHopperY()
             binding.fastScroller.updateLayoutParams<ViewGroup.MarginLayoutParams> {
-                bottomMargin = -pad.toInt()
+                bottomMargin = padding
             }
         } else {
             bottomSheet.updatePaddingRelative(bottom = systemInsets?.bottom ?: 0)
@@ -1090,7 +1090,7 @@ open class LibraryController(
             val bottomNav = if (isSubClass) null else activityBinding?.bottomNav
             viewScope.launchUI {
                 updatePaddingRelative(
-                    bottom = 50.dpToPx + (bottomNav?.height ?: 0),
+                    bottom = 50.dpToPx + (bottomNav?.bottomNavClearance ?: 0),
                 )
             }
             useStaggered(preferences)

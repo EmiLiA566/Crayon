@@ -57,6 +57,7 @@ import eu.kanade.tachiyomi.util.system.rootWindowInsetsCompat
 import eu.kanade.tachiyomi.util.system.spToPx
 import eu.kanade.tachiyomi.util.view.GroupedRowDivider
 import eu.kanade.tachiyomi.util.view.activityBinding
+import eu.kanade.tachiyomi.util.view.bottomNavClearance
 import eu.kanade.tachiyomi.util.view.checkHeightThen
 import eu.kanade.tachiyomi.util.view.collapse
 import eu.kanade.tachiyomi.util.view.expand
@@ -170,7 +171,7 @@ class BrowseController :
             afterInsets = {
                 headerHeight = binding.sourceRecycler.paddingTop
                 binding.sourceRecycler.updatePaddingRelative(
-                    bottom = (activityBinding?.bottomNav?.height ?: it.getBottomGestureInsets()) + 58.spToPx,
+                    bottom = (activityBinding?.bottomNav?.bottomNavClearance ?: it.getBottomGestureInsets()) + 58.spToPx,
                 )
                 searchHistory.updatePadding()
                 if (activityBinding?.bottomNav == null) {
@@ -204,7 +205,7 @@ class BrowseController :
                 },
             )
             binding.sourceRecycler.updatePaddingRelative(
-                bottom = (activityBinding?.bottomNav?.height ?: 0) + 58.spToPx,
+                bottom = (activityBinding?.bottomNav?.bottomNavClearance ?: 0) + 58.spToPx,
             )
             updateTitleAndMenu()
         }
@@ -506,24 +507,23 @@ class BrowseController :
 
     private fun setBottomPadding() {
         val bottomBar = activityBinding?.bottomNav
-        val pad = bottomBar?.translationY?.minus(bottomBar.height) ?: 0f
         val padding =
             max(
-                (-pad).toInt(),
+                bottomBar?.bottomNavClearance ?: 0,
                 view?.rootWindowInsetsCompat?.getBottomGestureInsets() ?: 0,
             )
         binding.bottomSheet.root.sheetBehavior
             ?.peekHeight = 56.spToPx + padding
         binding.bottomSheet.root.extensionFrameLayout?.binding?.fastScroller?.updateLayoutParams<ViewGroup.MarginLayoutParams> {
-            bottomMargin = -pad.toInt()
+            bottomMargin = padding
         }
         binding.bottomSheet.root.migrationFrameLayout?.binding?.fastScroller?.updateLayoutParams<ViewGroup.MarginLayoutParams> {
-            bottomMargin = -pad.toInt()
+            bottomMargin = padding
         }
         binding.sourceRecycler.updatePaddingRelative(
             bottom =
                 (
-                    activityBinding?.bottomNav?.height
+                    activityBinding?.bottomNav?.bottomNavClearance
                         ?: view?.rootWindowInsetsCompat?.getBottomGestureInsets() ?: 0
                 ) + 58.spToPx,
         )

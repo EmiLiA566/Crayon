@@ -36,6 +36,7 @@ import eu.kanade.tachiyomi.util.system.isPackageInstalled
 import eu.kanade.tachiyomi.util.system.materialAlertDialog
 import eu.kanade.tachiyomi.util.system.rootWindowInsetsCompat
 import eu.kanade.tachiyomi.util.view.activityBinding
+import eu.kanade.tachiyomi.util.view.bottomNavClearance
 import eu.kanade.tachiyomi.util.view.collapse
 import eu.kanade.tachiyomi.util.view.doOnApplyWindowInsetsCompat
 import eu.kanade.tachiyomi.util.view.expand
@@ -109,7 +110,7 @@ class ExtensionBottomSheet
             this.controller = controller
             binding.pager.doOnApplyWindowInsetsCompat { _, insets, _ ->
                 val bottomBar = controller.activityBinding?.bottomNav
-                val bottomH = bottomBar?.height ?: insets.getInsets(systemBars()).bottom
+                val bottomH = bottomBar?.bottomNavClearance ?: insets.getInsets(systemBars()).bottom
                 extensionFrameLayout?.binding?.recycler?.updatePaddingRelative(bottom = bottomH)
                 migrationFrameLayout?.binding?.recycler?.updatePaddingRelative(bottom = bottomH)
             }
@@ -509,7 +510,7 @@ class ExtensionBottomSheet
                     this@ExtensionBottomSheet
                         .controller.activityBinding
                         ?.bottomNav
-                        ?.height
+                        ?.bottomNavClearance
                         ?: view.rootWindowInsetsCompat?.getInsets(systemBars())?.bottom ?: 0
                 view.setUp(this@ExtensionBottomSheet, binding, height)
 

@@ -28,6 +28,7 @@ import eu.kanade.tachiyomi.util.system.rootWindowInsetsCompat
 import eu.kanade.tachiyomi.util.system.withIOContext
 import eu.kanade.tachiyomi.util.system.withUIContext
 import eu.kanade.tachiyomi.util.view.activityBinding
+import eu.kanade.tachiyomi.util.view.bottomNavClearance
 import eu.kanade.tachiyomi.util.view.collapse
 import eu.kanade.tachiyomi.util.view.hide
 import eu.kanade.tachiyomi.util.view.inflate
@@ -125,7 +126,7 @@ class FilterBottomSheet
             libraryRecycler = controller.binding.libraryGridRecycler.recycler
             libraryRecycler?.post {
                 bottomBarHeight =
-                    controller.activityBinding?.bottomNav?.height
+                    controller.activityBinding?.bottomNav?.bottomNavClearance
                         ?: controller.activityBinding
                             ?.root
                             ?.rootWindowInsetsCompat
